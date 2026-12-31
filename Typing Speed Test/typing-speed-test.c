@@ -37,7 +37,7 @@ void freeWords(char* words[]){
 
 //working but lot(s) of redundancy still
 void getWords(const char* str, char* words[]){
-  char word[50];  //Taken arbitralily 
+  char word[256];  
   int word_len =  getWordCount(str);
   int inWord = 0;
   int word_index = 0;
@@ -81,8 +81,8 @@ float getAccuracy(char* usr_txt, char* txt){
     wordCountLargest = wordCount_usr_txt;
     wordCountSmallest = wordCount_txt;
   }
-  char* usr_txt_words[20]; 
-  char* txt_word[20];
+  char* usr_txt_words[129]; 
+  char* txt_word[129];
   int mismatches = 0;
   float accuracy = 0.0f;
   getWords(usr_txt, usr_txt_words);
