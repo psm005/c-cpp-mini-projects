@@ -67,29 +67,6 @@ void getWords(const char* str, char* words[]){
   words[words_index] = NULL;
 }
 
-/*
-//Word by word checking
-float getAccuracy(char* usr_txt, char* txt){
-  int wordCount = getWordCount(txt);
-  char* usr_txt_words[20]; 
-  char* txt_word[20];
-  int mismatches = 0;
-  float accuracy = 0.0f;
-  getWords(usr_txt, usr_txt_words);
-  getWords(txt, txt_word);
-  for(int i=0; i<wordCount; i++){
-    if(strcmp(usr_txt_words[i], txt_word[i]) != 0){
-      ++mismatches;
-    } 
-  }
-  freeWords(usr_txt_words);
-  freeWords(txt_word);
-  accuracy = (wordCount - mismatches) / (float)wordCount;
-  return accuracy;
-}
-*/
-
-//new
 //Word by word checking
 float getAccuracy(char* usr_txt, char* txt){
   int wordCount_txt = getWordCount(txt);
@@ -121,32 +98,6 @@ float getAccuracy(char* usr_txt, char* txt){
   return accuracy;
 }
 
-
-/*
-int getWords(const char* str){
-  int isSpace = 1;
-  int wordCount = 0;
-  char word[50];  //figure out a better way for this later (fgets handles the very large user input tho)
-  char* words[25] = {0};  //This as well
-  int word_index = 0;
-  for(int i=0; i < strlen(str); i++){
-    if(str[i] == ' '){
-      isSpace = 1;
-    }
-    else if(str[i] != ' ' && isSpace == 1){
-      ++wordCount;
-      isSpace = 0;
-    }
-
-    if(str[i] != ' ' && isSpace == 0){
-      word[word_index] = str[i];
-      ++word_index;
-    }
-  }
-  return wordCount;
-}
-*/
-
 int main(){
   char* txt = "The quick brown fox jumps over the lazy dog";
   struct timespec start, end;
@@ -158,13 +109,10 @@ int main(){
 
   double elapsed_time = (double)(end.tv_sec - start.tv_sec) + (double)((end.tv_nsec - start.tv_nsec) * 1e-9); 
 
-  printf("Seconds: %d\n", end.tv_sec - start.tv_sec);
-  printf("Nano Seconds: %d\n", end.tv_nsec - start.tv_nsec);
-  printf("Total: %.4f\n", elapsed_time);
-
   newline_trimmer(usr_txt);
   float accuracy = getAccuracy(usr_txt, txt) * 100;
   float wpm = getWordCount(usr_txt)/(elapsed_time/60);
+  printf("Time: %.4f Seconds\n", elapsed_time);
   printf("Words per minute: %.2f\n", wpm);
   printf("Accuracy: %.2f\n", accuracy);
   return 0;
